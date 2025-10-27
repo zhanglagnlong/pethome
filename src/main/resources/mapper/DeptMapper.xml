@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itll.springbootpethome.mapper.DeptMapper">
+    <insert id="insert">
+        insert into t_department (id, sn, name, dirPath, state, manager_id, parent_id)
+        values (#{id},#{sn},#{name},#{dirPath},#{state},#{managerId},#{parentId});
+    </insert>
+    <update id="update">
+        update t_department
+        <set>
+            <if test="sn!=null and sn!=''">
+            sn=#{sn},
+             </if>
+            <if test="name!=null and name!=''">
+                name=#{name},
+            </if>
+            <if test="dirPath!=null and dirPath!=''">
+                dirPath=#{dirPath},
+            </if>
+            <if test="state!=null">
+                state=#{state},
+            </if>
+            <if test="managerId!=null">
+                manager_id=#{managerId},
+            </if>
+            <if test="parentId!=null">
+                parent_id=#{parentId}
+            </if>
+        </set>
+
+        where id=#{id};
+    </update>
+    <delete id="deleteById">
+        delete
+        from t_department
+        where id=#{id};
+    </delete>
+    <delete id="deleteBatch">
+        delete
+        from t_department
+        where id in
+        <foreach collection="ids" open="(" close=")"  separator="," item="id">
+            #{id}
+        </foreach> ;
+    </delete>
+
+    <select id="selectAll" resultMap="deptResult">
+        select *
+        from t_department;
+    </select>
+    <select id="getDeptConditionCount" resultType="java.lang.Long">
+        select count(*)
+        from t_department
+        <include refid="Condition"></include>
+    </select>
+    <select id="getDataList" resultMap="deptResult">
+        select *
+        from t_department
+        <include refid="Condition"></include>
+        limit #{startIndex},#{pageSize}
+    </select>
+    <select id="selectById" resultMap="deptResult">
+        select *
+        from t_department where id=#{id};
+    </select>
+
+
+    <sql id="Condition">
+        <where>
+            <if test="name!=null and name!=''">
+                name like concat('%',#{name},'%')
+            </if>
+        </where>
+    </sql>
+
+    <resultMap id="deptResult" type="dept">
+        <id column="id" property="id"></id>
+        <result column="sn" property="sn"/>
+        <result column="name" property="name"/>
+        <result column="dirPath" property="dirPath"/>
+        <result column="state" property="state"/>
+        <result column="manager_id" property="managerId"/>
+        <result column="parent_id" property="parentId"/>
+    </resultMap>
+</mapper>

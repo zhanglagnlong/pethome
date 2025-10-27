@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itll.springbootpethome.mapper.EmpMapper">
+
+    <select id="selectAll" resultType="com.itll.springbootpethome.pojo.Emp">
+        select *
+        from t_employee;
+    </select>
+    <select id="selectById" resultMap="empResult">
+        select * from t_employee where id=#{id}
+    </select>
+
+    <resultMap id="empResult" type="emp">
+        <id column="id" property="id"></id>
+        <result column="username" property="username"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="salt" property="salt"/>
+        <result column="password" property="password"/>
+        <result column="age" property="age"/>
+        <result column="state" property="state"/>
+        <result column="department_id" property="departmentId"/>
+        <result column="logininfo_id" property="logininfoId"/>
+        <result column="shop_id" property="shopId"/>
+
+    </resultMap>
+</mapper>
